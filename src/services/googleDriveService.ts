@@ -262,10 +262,10 @@ export function generateStandaloneA4Html(invoice: InvoiceDocument, settings: Com
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Angsana New', 'AngsanaUPC', 'Sarabun', -apple-system, sans-serif;
+      font-family: 'Sarabun', 'Angsana New', 'AngsanaUPC', -apple-system, sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
-      line-height: 1.25;
+      line-height: 1.3;
       padding: 20px;
     }
     .sheet {
@@ -273,13 +273,16 @@ export function generateStandaloneA4Html(invoice: InvoiceDocument, settings: Com
       min-height: 297mm;
       margin: 0 auto;
       background: #ffffff;
-      padding: 12mm 15mm;
+      padding: 15mm 14mm;
       box-shadow: 0 4px 20px rgba(0,0,0,0.1);
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     @media print {
       body { background: transparent; padding: 0; }
-      .sheet { box-shadow: none; padding: 10mm 12mm; width: 100%; min-height: 100%; page-break-after: avoid; }
+      .sheet { box-shadow: none; padding: 15mm 14mm; width: 100%; min-height: 297mm; page-break-after: avoid; }
       @page { size: A4 portrait; margin: 0; }
     }
     .grid { display: grid; }
@@ -302,7 +305,7 @@ export function generateStandaloneA4Html(invoice: InvoiceDocument, settings: Com
     <!-- Header -->
     <div class="grid header-grid">
       <div>
-        <img src="${settings.logoUrl || settings.stampUrl}" alt="Logo" style="max-height: 85px; max-width: 130px; object-fit: contain;">
+        <img src="${settings.logoUrl || '/as_power_logo.svg'}" alt="Logo" style="max-height: 85px; max-width: 130px; object-fit: contain;">
       </div>
       <div>
         <h2 style="font-size: 18pt; font-weight: 800; color: #0f172a;">${settings.name}</h2>

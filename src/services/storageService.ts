@@ -75,7 +75,31 @@ export class StorageService {
         this.saveSettings(DEFAULT_COMPANY_SETTINGS);
         return DEFAULT_COMPANY_SETTINGS;
       }
-      return { ...DEFAULT_COMPANY_SETTINGS, ...JSON.parse(data) };
+      const parsed: CompanySettings = { ...DEFAULT_COMPANY_SETTINGS, ...JSON.parse(data) };
+
+      // Auto-repair broken data URIs with unescaped hashes or outdated defaults
+      let updated = false;
+      if (!parsed.logoUrl || parsed.logoUrl.startsWith('data:image/svg+xml;utf8') || parsed.logoUrl.includes('DEFAULT_STAMP_SVG')) {
+        parsed.logoUrl = '/as_power_logo.svg';
+        updated = true;
+      }
+      if (!parsed.stampUrl || parsed.stampUrl.startsWith('data:image/svg+xml;utf8')) {
+        parsed.stampUrl = '/as_power_stamp.svg';
+        updated = true;
+      }
+      if (!parsed.signatureUrl || parsed.signatureUrl.startsWith('data:image/svg+xml;utf8')) {
+        parsed.signatureUrl = '/as_power_signature.svg';
+        updated = true;
+      }
+      // Migrate UI font to sleek modern Thai prompt font if unset or set to angsana
+      if (!parsed.systemFontFamilyChoice || parsed.systemFontFamilyChoice === 'angsananew') {
+        parsed.systemFontFamilyChoice = 'prompt';
+        updated = true;
+      }
+      if (updated) {
+        this.saveSettings(parsed);
+      }
+      return parsed;
     } catch (e) {
       console.error('Failed to load settings:', e);
       return DEFAULT_COMPANY_SETTINGS;

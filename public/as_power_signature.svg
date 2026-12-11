@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 160" width="100%" height="100%">
+  <g fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Initial loop 'A' -->
+    <path d="M 40 120 C 30 85 55 50 78 75 C 88 88 70 125 55 120 C 42 115 48 85 75 72 C 90 65 98 118 105 100 C 112 85 120 110 130 92 C 140 75 148 115 158 100 C 168 85 178 118 185 105" />
+    <!-- Sweeping 'S' loop -->
+    <path d="M 235 32 C 265 20 310 40 285 78 C 265 105 225 115 220 132 C 215 148 260 155 315 128" />
+    <!-- Underline slash stroke -->
+    <path d="M 330 65 L 385 30" stroke-width="5.5" />
+  </g>
+</svg>

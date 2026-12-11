@@ -182,8 +182,8 @@ export default function App() {
   }, [invoices]);
 
   const appFontFamily = useMemo(() => {
-    return getThaiFontFamily(settings.systemFontFamilyChoice || settings.fontFamilyChoice);
-  }, [settings.systemFontFamilyChoice, settings.fontFamilyChoice]);
+    return getThaiFontFamily(settings.systemFontFamilyChoice || 'prompt');
+  }, [settings.systemFontFamilyChoice]);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col" style={{ fontFamily: appFontFamily }}>
@@ -203,12 +203,18 @@ export default function App() {
             onClick={() => setCurrentTab('dashboard')}
             className="flex items-center gap-3 cursor-pointer select-none group"
           >
-            <div className="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:border-blue-400 transition-all overflow-hidden p-1">
-              {(settings.logoUrl || settings.stampUrl) ? (
-                <img src={settings.logoUrl || settings.stampUrl} alt="A.S. Power Network Logo" className="w-full h-full object-contain filter drop-shadow-xs" />
-              ) : (
-                <Receipt className="w-6 h-6 text-blue-600" />
-              )}
+            <div className="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:border-blue-400 transition-all overflow-hidden p-1 shrink-0">
+              <img
+                src={settings.logoUrl || '/as_power_logo.svg'}
+                alt="A.S. Power Network Logo"
+                className="w-full h-full object-contain filter drop-shadow-xs"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.src.endsWith('/as_power_logo.svg')) {
+                    target.src = '/as_power_logo.svg';
+                  }
+                }}
+              />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -216,14 +222,14 @@ export default function App() {
                   className="font-bold text-slate-900 tracking-tight"
                   style={{
                     fontFamily: appFontFamily,
-                    fontSize: '18px',
+                    fontSize: '17px',
                     lineHeight: 1.2
                   }}
                 >
                   {settings.name || 'เอ.เอส. เพาเวอร์ เน็ทเวิร์ค'}
                 </span>
-                <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
-                  Tax Invoice & Receipt
+                <span className="hidden sm:inline-block text-xs font-semibold text-blue-700">
+                  · Tax Invoice & Receipt
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 font-mono">

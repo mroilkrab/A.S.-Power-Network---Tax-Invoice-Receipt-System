@@ -2,7 +2,7 @@
 
 @layer base {
   body {
-    font-family: 'Browallia New', 'BrowalliaUPC', 'Bai Jamjuree', 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Prompt', 'Plus Jakarta Sans', 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #1e293b;
     background-color: #f8fafc;
     -webkit-font-smoothing: antialiased;
@@ -18,16 +18,24 @@
   text-wrap: pretty;
 }
 
+.font-sarabun {
+  font-family: 'Sarabun', 'TH Sarabun New', 'Bai Jamjuree', sans-serif;
+}
+
+.font-prompt {
+  font-family: 'Prompt', 'Plus Jakarta Sans', 'Sarabun', sans-serif;
+}
+
 .font-angsana {
-  font-family: 'Angsana New', 'AngsanaUPC', 'TH Sarabun New', 'Sarabun', 'Bai Jamjuree', Tahoma, sans-serif;
+  font-family: 'Angsana New', 'AngsanaUPC', 'Sarabun', 'TH Sarabun New', 'Bai Jamjuree', Tahoma, sans-serif;
 }
 
 .font-angsanaupc {
-  font-family: 'AngsanaUPC', 'Angsana New', 'TH Sarabun New', 'Sarabun', 'Bai Jamjuree', Tahoma, sans-serif;
+  font-family: 'AngsanaUPC', 'Angsana New', 'Sarabun', 'TH Sarabun New', 'Bai Jamjuree', Tahoma, sans-serif;
 }
 
 .font-browallia {
-  font-family: 'Browallia New', 'BrowalliaUPC', 'Bai Jamjuree', 'Sarabun', Tahoma, sans-serif;
+  font-family: 'Browallia New', 'BrowalliaUPC', 'Sarabun', 'Bai Jamjuree', Tahoma, sans-serif;
 }
 
 /* Local declarations for Angsana New & AngsanaUPC with system fallbacks */
@@ -64,13 +72,12 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 8mm 10mm 6mm 10mm; /* Strict single-page A4 print margins */
+    margin: 15mm 14mm 15mm 14mm; /* Balanced centered A4 margins, not pressed against top edge */
   }
   
   html, body {
     width: 210mm !important;
-    height: 100% !important;
-    max-height: 297mm !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
     background-color: #ffffff !important;
@@ -113,11 +120,15 @@
   .invoice-paper {
     box-shadow: none !important;
     border: none !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     padding: 0 !important;
     width: 100% !important;
-    max-width: 100% !important;
-    max-height: 282mm !important;
+    max-width: 182mm !important;
+    min-height: 258mm !important;
+    max-height: 266mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     page-break-before: avoid !important;

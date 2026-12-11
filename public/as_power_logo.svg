@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="100%" height="100%">
+  <!-- Background Card Border -->
+  <rect x="4" y="4" width="352" height="352" rx="20" fill="#ffffff" stroke="#93c5fd" stroke-width="3" />
+  
+  <!-- Outer Company Header Text -->
+  <g text-anchor="middle">
+    <text x="180" y="38" font-family="'Plus Jakarta Sans', 'Prompt', Arial, sans-serif" font-weight="800" font-size="12" fill="#1e3a8a" letter-spacing="1">A.S. POWER NETWORK LIMITED PARTNERSHIP</text>
+    <text x="180" y="58" font-family="'Sarabun', 'Prompt', sans-serif" font-weight="700" font-size="13.5" fill="#1d4ed8" letter-spacing="0.5">ห้างหุ้นส่วนจำกัด เอ.เอส.เพาเวอร์ เน็ทเวิร์ค</text>
+  </g>
+
+  <!-- Central Shield Emblem -->
+  <g transform="translate(0, 8)">
+    <!-- Shield Outer Shadow / Glow -->
+    <path d="M 65 85 L 108 85 L 108 185 C 108 230 138 260 180 260 C 222 260 252 230 252 185 L 252 85 L 295 85 L 295 190 C 295 260 240 300 180 300 C 120 300 65 260 65 190 Z" fill="#1e40af" />
+    
+    <!-- Shield Inner Bevel Highlight -->
+    <path d="M 72 92 L 102 92 L 102 185 C 102 225 132 252 180 252 C 228 252 258 225 258 185 L 258 92 L 288 92 L 288 188 C 288 252 236 292 180 292 C 124 292 72 252 72 188 Z" fill="#2563eb" />
+
+    <!-- Center Globe Sphere -->
+    <circle cx="180" cy="172" r="62" fill="#1d4ed8" stroke="#ffffff" stroke-width="3.5" />
+    
+    <!-- Globe Latitude & Longitude Coordinate Lines -->
+    <ellipse cx="180" cy="172" rx="32" ry="62" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.85" />
+    <line x1="118" y1="172" x2="242" y2="172" stroke="#ffffff" stroke-width="2.5" opacity="0.85" />
+    <line x1="125" y1="140" x2="235" y2="140" stroke="#ffffff" stroke-width="2" opacity="0.75" />
+    <line x1="125" y1="204" x2="235" y2="204" stroke="#ffffff" stroke-width="2" opacity="0.75" />
+    <ellipse cx="180" cy="172" rx="52" ry="32" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.75" />
+
+    <!-- Stylized Continents Contour (Asia / Pacific region) -->
+    <path d="M 155 135 Q 175 130 190 142 Q 185 165 170 178 Q 150 172 155 135 Z" fill="#ffffff" opacity="0.7" />
+    <path d="M 178 182 Q 198 178 205 198 Q 190 216 174 206 Z" fill="#ffffff" opacity="0.7" />
+
+    <!-- Letter 'A' on Left Wing of Shield -->
+    <text x="86" y="165" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="46" fill="#ffffff" text-anchor="middle">A</text>
+    
+    <!-- Letter 'S' on Right Wing of Shield -->
+    <text x="274" y="165" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="46" fill="#ffffff" text-anchor="middle">S</text>
+  </g>
+
+  <!-- Bottom Registered Subtitle -->
+  <text x="180" y="338" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="10" fill="#64748b" text-anchor="middle" letter-spacing="2">OFFICIAL SYSTEM LOGO</text>
+</svg>

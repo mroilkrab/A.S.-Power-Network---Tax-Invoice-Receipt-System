@@ -1,51 +1,14 @@
 import { CompanySettings, InvoiceDocument } from '../types/index.ts';
 import { numberToThaiBaht } from './bahtText.ts';
 
-// Stamp SVG data URI matching the uploaded "stamp a.s.power network.jpg"
-export const DEFAULT_STAMP_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
-  <defs>
-    <filter id="stamp-texture">
-      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </defs>
-  <g filter="url(%23stamp-texture)" fill="#2563eb" stroke="#2563eb" opacity="0.92">
-    <!-- Top Text Arc/Lines -->
-    <text x="160" y="45" font-family="Arial, sans-serif" font-weight="900" font-size="12" text-anchor="middle" letter-spacing="1">A.S. POWER NETWORK LIMITED PARTNERSHIP</text>
-    <text x="160" y="65" font-family="'Sarabun', Arial, sans-serif" font-weight="bold" font-size="14.5" text-anchor="middle" letter-spacing="0.5">ห้างหุ้นส่วนจำกัด เอ.เอส.เพาเวอร์ เน็ทเวิร์ค</text>
-    
-    <!-- Central Shield U Shape -->
-    <path d="M 60 90 L 98 90 L 98 185 C 98 225 125 250 160 250 C 195 250 222 225 222 185 L 222 90 L 260 90 L 260 190 C 260 255 210 290 160 290 C 110 290 60 255 60 190 Z" fill="#2563eb" />
-    
-    <!-- Central Globe Circle -->
-    <circle cx="160" cy="175" r="58" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" />
-    <!-- Globe lines -->
-    <ellipse cx="160" cy="175" rx="32" ry="58" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.75" />
-    <line x1="102" y1="175" x2="218" y2="175" stroke="#ffffff" stroke-width="2" opacity="0.75" />
-    <line x1="108" y1="145" x2="212" y2="145" stroke="#ffffff" stroke-width="1.8" opacity="0.75" />
-    <line x1="108" y1="205" x2="212" y2="205" stroke="#ffffff" stroke-width="1.8" opacity="0.75" />
-    <!-- Continents silhouette outline -->
-    <path d="M 135 140 Q 155 135 170 148 Q 165 170 150 185 Q 130 180 135 140 Z" fill="#ffffff" opacity="0.65" />
-    <path d="M 160 185 Q 180 180 185 200 Q 170 220 155 210 Z" fill="#ffffff" opacity="0.65" />
+// Logo SVG asset path
+export const DEFAULT_LOGO_SVG = '/as_power_logo.svg';
 
-    <!-- Letter A on Left Inside Shield -->
-    <text x="79" y="165" font-family="Arial, serif" font-weight="900" font-size="44" fill="#ffffff" text-anchor="middle">A</text>
-    <!-- Letter S on Right Inside Shield -->
-    <text x="241" y="165" font-family="Arial, serif" font-weight="900" font-size="44" fill="#ffffff" text-anchor="middle">S</text>
-  </g>
-</svg>`;
+// Stamp SVG asset path
+export const DEFAULT_STAMP_SVG = '/as_power_stamp.svg';
 
-// Signature SVG matching the uploaded "signature aphiwatch.png"
-export const DEFAULT_SIGNATURE_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 180" width="450" height="180">
-  <g fill="none" stroke="#0035a0" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <!-- First curve: 'a' and wave 'm' -->
-    <path d="M 45 135 C 35 100 65 60 85 90 C 95 105 75 145 60 140 C 45 135 50 100 80 85 C 95 78 105 135 110 115 C 115 100 125 125 135 105 C 145 85 155 130 165 115 C 175 100 185 135 190 120" />
-    <!-- Capital 'S' sweeping curve -->
-    <path d="M 270 30 C 295 20 340 45 315 85 C 295 115 255 125 250 145 C 245 165 295 175 345 145" />
-    <!-- Diagonal stroke / -->
-    <path d="M 380 75 L 420 40" stroke-width="6.5" />
-  </g>
-</svg>`;
+// Signature SVG asset path
+export const DEFAULT_SIGNATURE_SVG = '/as_power_signature.svg';
 
 export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   name: 'ห้างหุ้นส่วนจำกัด เอ. เอส. เพาเวอร์ เน็ทเวิร์ค',
@@ -60,7 +23,7 @@ export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   lineId: '@aspowernetwork',
 
   // Logo, Signatures & Stamp
-  logoUrl: DEFAULT_STAMP_SVG,
+  logoUrl: DEFAULT_LOGO_SVG,
   headerLogoSize: 'large',
   showLogoOnPrint: true,
   stampUrl: DEFAULT_STAMP_SVG,
@@ -96,9 +59,9 @@ export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   lastBackupDate: new Date().toISOString(),
   dailyBackupNotification: true,
 
-  // Font & Readability Settings Defaults (Comfortable & Perfectly Sized for A4)
-  fontFamilyChoice: 'angsananew',
-  systemFontFamilyChoice: 'angsananew',
+  // Font & Readability Settings Defaults (Crisp Official Thai Typography)
+  fontFamilyChoice: 'sarabun',
+  systemFontFamilyChoice: 'prompt',
   fontScalePreset: 'comfortable',
   companyHeaderFontSize: 16,
   documentBaseFontSize: 12.5,

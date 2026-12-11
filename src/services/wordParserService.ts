@@ -356,7 +356,7 @@ export class WordParserService {
       totalThaiText,
       paymentMethod,
       categoryPrimary,
-      notes: 'เอกสารนำเข้าจากไฟล์ Microsoft Word (' + fileName + ')',
+      notes: '',
       rawText: text,
       fileName
     };

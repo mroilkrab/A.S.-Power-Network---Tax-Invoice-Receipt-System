@@ -162,24 +162,24 @@ export const Dashboard: React.FC<Props> = ({
         <div className="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            {(settings?.logoUrl || settings?.stampUrl) && (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-1.5 shadow-lg shadow-black/20 shrink-0 flex items-center justify-center border border-white/20">
-                <img
-                  src={settings?.logoUrl || settings?.stampUrl}
-                  alt="A.S. Power Network Logo"
-                  className="w-full h-full object-contain filter drop-shadow-xs"
-                />
-              </div>
-            )}
+            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-1.5 shadow-lg shadow-black/20 shrink-0 flex items-center justify-center border border-white/20">
+              <img
+                src={settings?.logoUrl || '/as_power_logo.svg'}
+                alt="A.S. Power Network Logo"
+                className="w-full h-full object-contain filter drop-shadow-xs"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.src.endsWith('/as_power_logo.svg')) {
+                    target.src = '/as_power_logo.svg';
+                  }
+                }}
+              />
+            </div>
             <div>
-              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                <span className="px-2.5 py-0.5 bg-blue-500/30 text-blue-200 border border-blue-400/30 rounded-full text-xs font-semibold">
-                  Live Tax Invoice Dashboard
-                </span>
-                <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full text-xs font-medium flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  ระบบพร้อมใช้งาน (ออฟไลน์ & ไฮบริด)
-                </span>
+              <div className="flex items-center gap-2 mb-1.5 flex-wrap text-xs text-blue-200">
+                <span className="font-semibold text-white">Live Tax Invoice & Receipt Dashboard</span>
+                <span aria-hidden="true" className="text-blue-300">·</span>
+                <span className="text-emerald-300 font-medium">ระบบพร้อมใช้งาน (ออฟไลน์ & ไฮบริด)</span>
               </div>
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight">
                 {settings?.name || 'ห้างหุ้นส่วนจำกัด เอ. เอส. เพาเวอร์ เน็ทเวิร์ค'}

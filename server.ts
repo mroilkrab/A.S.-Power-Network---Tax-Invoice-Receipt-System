@@ -132,6 +132,12 @@ app.post('/api/ai-analyze-document', async (req, res) => {
   }
 });
 
+// Serve static public assets directly
+const publicDir = path.resolve(__dirname, 'public');
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+}
+
 // Vite middleware in development or static in production
 const distDir = path.resolve(__dirname, 'dist');
 const distIndex = path.resolve(distDir, 'index.html');

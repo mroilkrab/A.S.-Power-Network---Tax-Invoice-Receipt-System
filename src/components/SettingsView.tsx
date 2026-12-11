@@ -487,6 +487,9 @@ export const SettingsView: React.FC<Props> = ({
                   src={currentSignatureUrl}
                   alt="Signature"
                   className="max-h-24 max-w-full object-contain filter drop-shadow-xs"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = '/as_power_signature.svg';
+                  }}
                 />
               ) : (
                 <span className="text-xs text-slate-400">ยังไม่มีลายเซ็นต์ในตำแหน่งนี้</span>
@@ -857,7 +860,7 @@ export const SettingsView: React.FC<Props> = ({
             </h3>
             <button
               type="button"
-              onClick={() => handleInputChange('logoUrl', DEFAULT_STAMP_SVG)}
+              onClick={() => handleInputChange('logoUrl', '/as_power_logo.svg')}
               className="text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
             >
               คืนค่าโลโก้ตัวอย่าง
@@ -870,9 +873,16 @@ export const SettingsView: React.FC<Props> = ({
                 src={formData.logoUrl}
                 alt="Company Logo"
                 className="w-32 h-32 object-contain filter drop-shadow-sm"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/as_power_logo.svg';
+                }}
               />
             ) : (
-              <span className="text-xs text-slate-400">ยังไม่มีโลโก้</span>
+              <img
+                src="/as_power_logo.svg"
+                alt="Company Logo"
+                className="w-32 h-32 object-contain filter drop-shadow-sm"
+              />
             )}
           </div>
 
@@ -946,7 +956,7 @@ export const SettingsView: React.FC<Props> = ({
             </h3>
             <button
               type="button"
-              onClick={() => handleInputChange('stampUrl', DEFAULT_STAMP_SVG)}
+              onClick={() => handleInputChange('stampUrl', '/as_power_stamp.svg')}
               className="text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
             >
               คืนค่าตราประทับตัวอย่าง
@@ -959,9 +969,16 @@ export const SettingsView: React.FC<Props> = ({
                 src={formData.stampUrl}
                 alt="Company Stamp"
                 className="w-32 h-32 object-contain filter drop-shadow-sm"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/as_power_stamp.svg';
+                }}
               />
             ) : (
-              <span className="text-xs text-slate-400">ยังไม่มีตราประทับ</span>
+              <img
+                src="/as_power_stamp.svg"
+                alt="Company Stamp"
+                className="w-32 h-32 object-contain filter drop-shadow-sm"
+              />
             )}
           </div>
 
