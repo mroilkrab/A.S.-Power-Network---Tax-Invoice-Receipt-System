@@ -305,7 +305,7 @@ export function generateStandaloneA4Html(invoice: InvoiceDocument, settings: Com
     <!-- Header -->
     <div class="grid header-grid">
       <div>
-        <img src="${settings.logoUrl || '/as_power_logo.svg'}" alt="Logo" style="max-height: 85px; max-width: 130px; object-fit: contain;">
+        <img src="${settings.logoUrl || '/as_power_logo.svg'}" alt="Logo" style="max-height: 96px; max-width: 140px; object-fit: contain; border: none;">
       </div>
       <div>
         <h2 style="font-size: 18pt; font-weight: 800; color: #0f172a;">${settings.name}</h2>
@@ -447,7 +447,7 @@ export function generateStandaloneA4Html(invoice: InvoiceDocument, settings: Com
       </div>
       <div class="sig-box" style="position: relative;">
         ${settings.stampUrl ? `
-          <img src="${settings.stampUrl}" style="position: absolute; width: 85px; height: 85px; top: 10px; right: 8px; opacity: 0.85; pointer-events: none;">
+          <img src="${settings.stampUrl}" style="position: absolute; width: 98px; height: 98px; top: 2px; right: 10px; opacity: 0.82; pointer-events: none; border: none; mix-blend-mode: multiply;">
         ` : ''}
         <div><strong>ในนาม ${settings.name}</strong></div>
         <div style="min-height: 40px; margin: 4px 0;">

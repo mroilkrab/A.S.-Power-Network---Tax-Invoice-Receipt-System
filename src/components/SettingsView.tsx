@@ -196,51 +196,103 @@ export const SettingsView: React.FC<Props> = ({
     setTimeout(() => setIsSavedToast(false), 3000);
   };
 
-  // Upload company header logo
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
+  // Optimize uploaded raster images cleanly so they never exceed localStorage quota while staying crisp
+  const optimizeUploadedImage = (file: File, maxDim = 900): Promise<string> => {
+    return new Promise((resolve, reject) => {
       const reader = new FileReader();
+      reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์รูปภาพได้'));
       reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          handleInputChange('logoUrl', reader.result);
+        const result = reader.result;
+        if (typeof result !== 'string') {
+          reject(new Error('รูปแบบไฟล์ไม่ถูกต้อง'));
+          return;
         }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  // Upload stamp
-  const handleStampUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          handleInputChange('stampUrl', reader.result);
+        // Keep SVGs and small images (< 300KB) untouched for maximum fidelity
+        if (file.type === 'image/svg+xml' || file.size <= 300 * 1024) {
+          resolve(result);
+          return;
         }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  // Upload signature for active role
-  const handleSignatureUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          if (activeSignatureRole === 'authorized') {
-            handleInputChange('signatureUrl', reader.result);
-          } else if (activeSignatureRole === 'collector') {
-            handleInputChange('collectorSignatureUrl', reader.result);
-          } else {
-            handleInputChange('senderSignatureUrl', reader.result);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const targetW = Math.max(1, Math.round(img.width * scale));
+          const targetH = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(result);
+            return;
           }
-        }
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          const outputType = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+          resolve(canvas.toDataURL(outputType, 0.92));
+        };
+        img.onerror = () => resolve(result);
+        img.src = result;
       };
       reader.readAsDataURL(file);
+    });
+  };
+
+  // Upload company header logo (immediately persists as system default)
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await optimizeUploadedImage(file, 900);
+      const updated = { ...formData, logoUrl: dataUrl, showLogoOnPrint: true };
+      setFormData(updated);
+      StorageService.saveSettings(updated);
+      onUpdateSettings(updated);
+      setIsSavedToast(true);
+      setTimeout(() => setIsSavedToast(false), 3000);
+    } catch (err) {
+      console.error('Logo upload failed:', err);
+    }
+  };
+
+  // Upload stamp (immediately persists)
+  const handleStampUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await optimizeUploadedImage(file, 900);
+      const updated = { ...formData, stampUrl: dataUrl, showStampOnPrint: true };
+      setFormData(updated);
+      StorageService.saveSettings(updated);
+      onUpdateSettings(updated);
+      setIsSavedToast(true);
+      setTimeout(() => setIsSavedToast(false), 3000);
+    } catch (err) {
+      console.error('Stamp upload failed:', err);
+    }
+  };
+
+  // Upload signature for active role (immediately persists)
+  const handleSignatureUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await optimizeUploadedImage(file, 700);
+      const field =
+        activeSignatureRole === 'authorized'
+          ? 'signatureUrl'
+          : activeSignatureRole === 'collector'
+          ? 'collectorSignatureUrl'
+          : 'senderSignatureUrl';
+      const updated = { ...formData, [field]: dataUrl };
+      setFormData(updated);
+      StorageService.saveSettings(updated);
+      onUpdateSettings(updated);
+      setIsSavedToast(true);
+      setTimeout(() => setIsSavedToast(false), 3000);
+    } catch (err) {
+      console.error('Signature upload failed:', err);
     }
   };
 
@@ -856,33 +908,39 @@ export const SettingsView: React.FC<Props> = ({
           <div className="flex items-center justify-between border-b border-slate-200 pb-2">
             <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
               <Building2 className="w-4 h-4 text-blue-600" />
-              โลโก้หัวกระดาษบริษัท (Header Logo)
+              โลโก้หัวกระดาษบริษัทและหน้าระบบ (System & Header Logo)
             </h3>
             <button
               type="button"
-              onClick={() => handleInputChange('logoUrl', '/as_power_logo.svg')}
+              onClick={() => {
+                StorageService.clearUploadedLogoDefault();
+                const updated = { ...formData, logoUrl: '/as_power_logo.svg' };
+                setFormData(updated);
+                StorageService.saveSettings(updated);
+                onUpdateSettings(updated);
+              }}
               className="text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
             >
               คืนค่าโลโก้ตัวอย่าง
             </button>
           </div>
 
-          <div className="flex flex-col items-center justify-center p-4 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl">
-            {formData.logoUrl ? (
-              <img
-                src={formData.logoUrl}
-                alt="Company Logo"
-                className="w-32 h-32 object-contain filter drop-shadow-sm"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/as_power_logo.svg';
-                }}
-              />
-            ) : (
-              <img
-                src="/as_power_logo.svg"
-                alt="Company Logo"
-                className="w-32 h-32 object-contain filter drop-shadow-sm"
-              />
+          <div className="flex flex-col items-center justify-center p-4 bg-slate-50/70 rounded-xl relative">
+            <img
+              src={formData.logoUrl || '/as_power_logo.svg'}
+              alt="Company Logo"
+              className="w-36 h-36 object-contain"
+              onError={(e) => {
+                const target = e.currentTarget as HTMLImageElement;
+                if (!target.src.endsWith('/as_power_logo.svg')) {
+                  target.src = '/as_power_logo.svg';
+                }
+              }}
+            />
+            {formData.logoUrl && formData.logoUrl !== '/as_power_logo.svg' && (
+              <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                ✓ ใช้เป็นโลโก้เริ่มต้นของระบบแล้ว
+              </span>
             )}
           </div>
 
@@ -942,7 +1000,7 @@ export const SettingsView: React.FC<Props> = ({
               <span className="font-medium">แสดงโลโก้ที่หัวกระดาษเอกสารและหัวระบบ</span>
             </label>
             <p className="text-[11px] text-slate-500">
-              * โลโก้นี้จะแสดงที่มุมบนซ้ายของเอกสารใบเสร็จ/ใบกำกับภาษี และแถบเมนูด้านบนของระบบ
+              * เมื่ออัปโหลดแล้วระบบจะตั้งเป็นโลโก้เริ่มต้นทั้งหน้าระบบและเอกสารทันทีโดยอัตโนมัติ (ไม่มีเส้นขอบ)
             </p>
           </div>
         </div>
@@ -956,30 +1014,30 @@ export const SettingsView: React.FC<Props> = ({
             </h3>
             <button
               type="button"
-              onClick={() => handleInputChange('stampUrl', '/as_power_stamp.svg')}
+              onClick={() => {
+                const updated = { ...formData, stampUrl: '/as_power_stamp.svg' };
+                setFormData(updated);
+                StorageService.saveSettings(updated);
+                onUpdateSettings(updated);
+              }}
               className="text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
             >
               คืนค่าตราประทับตัวอย่าง
             </button>
           </div>
 
-          <div className="flex flex-col items-center justify-center p-4 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl">
-            {formData.stampUrl ? (
-              <img
-                src={formData.stampUrl}
-                alt="Company Stamp"
-                className="w-32 h-32 object-contain filter drop-shadow-sm"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/as_power_stamp.svg';
-                }}
-              />
-            ) : (
-              <img
-                src="/as_power_stamp.svg"
-                alt="Company Stamp"
-                className="w-32 h-32 object-contain filter drop-shadow-sm"
-              />
-            )}
+          <div className="flex flex-col items-center justify-center p-4 bg-slate-50/70 rounded-xl">
+            <img
+              src={formData.stampUrl || '/as_power_stamp.svg'}
+              alt="Company Stamp"
+              className="w-36 h-36 object-contain"
+              onError={(e) => {
+                const target = e.currentTarget as HTMLImageElement;
+                if (!target.src.endsWith('/as_power_stamp.svg')) {
+                  target.src = '/as_power_stamp.svg';
+                }
+              }}
+            />
           </div>
 
           <div className="space-y-2">
@@ -1010,7 +1068,7 @@ export const SettingsView: React.FC<Props> = ({
               <span className="font-medium">แสดงตราประทับทับจุดลงนามผู้มีอำนาจ</span>
             </label>
             <p className="text-[11px] text-slate-500">
-              * ตราประทับจะแสดงประทับคู่กับลายเซ็นต์ผู้มีอำนาจลงนามทางด้านล่างขวาของเอกสาร
+              * ตราประทับจะแสดงประทับคู่กับลายเซ็นต์ผู้มีอำนาจลงนามทางด้านล่างขวาของเอกสาร (ไม่มีเส้นขอบ)
             </p>
           </div>
         </div>

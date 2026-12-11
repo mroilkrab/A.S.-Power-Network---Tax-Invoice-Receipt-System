@@ -155,21 +155,21 @@ export const InvoiceDocumentPaper: React.FC<InvoiceDocumentPaperProps> = ({
       {/* Top Header with Official Logo & Company Info */}
       <div className="flex justify-between items-start border-b-2 border-slate-800 pb-2 mb-2 print:pb-1.5 print:mb-1 gap-2">
         <div className="flex items-start gap-3 flex-1 min-w-0 pr-2">
-          {/* Header Logo */}
+          {/* Header Logo (Borderless, clean blend on paper) */}
           {settings.showLogoOnPrint !== false && (settings.logoUrl || settings.stampUrl) && (
             <div
-              className={`shrink-0 flex items-center justify-center p-1 print:p-0.5 bg-white rounded border border-slate-200 print:border-slate-300 shadow-xs ${
+              className={`shrink-0 flex items-center justify-center p-0 bg-transparent ${
                 settings.headerLogoSize === 'xlarge'
-                  ? 'w-24 h-24 print:w-22 print:h-22'
+                  ? 'w-28 h-28 print:w-28 print:h-28'
                   : settings.headerLogoSize === 'medium'
-                  ? 'w-16 h-16 print:w-16 print:h-16'
-                  : 'w-20 h-20 print:w-20 print:h-20'
+                  ? 'w-20 h-20 print:w-20 print:h-20'
+                  : 'w-24 h-24 print:w-24 print:h-24'
               }`}
             >
               <img
                 src={settings.logoUrl || '/as_power_logo.svg'}
                 alt="A.S. Power Network Logo"
-                className="w-full h-full object-contain filter drop-shadow-xs"
+                className="w-full h-full object-contain mix-blend-multiply"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (!target.src.endsWith('/as_power_logo.svg')) {
@@ -615,13 +615,13 @@ export const InvoiceDocumentPaper: React.FC<InvoiceDocumentPaperProps> = ({
 
           {/* 4. Authorized Signatory & Official Stamp */}
           <div className="border border-slate-300 rounded p-2 bg-slate-50/40 relative flex flex-col justify-between min-w-0">
-            <div className="relative w-full h-11 print:h-10 flex items-center justify-center">
+            <div className="relative w-full h-12 print:h-11 flex items-center justify-center overflow-visible">
               {showStamp && settings.showStampOnPrint && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-10">
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-10 overflow-visible">
                   <img
                     src={settings.stampUrl || '/as_power_stamp.svg'}
                     alt="Company Stamp"
-                    className="w-11 h-11 print:w-10 print:h-10 object-contain opacity-80 mix-blend-multiply filter drop-shadow-xs"
+                    className="w-16 h-16 sm:w-[68px] sm:h-[68px] print:w-[64px] print:h-[64px] max-w-none object-contain opacity-80 mix-blend-multiply"
                     onError={(e) => {
                       const target = e.currentTarget;
                       if (!target.src.endsWith('/as_power_stamp.svg')) {
@@ -716,17 +716,17 @@ export const InvoiceDocumentPaper: React.FC<InvoiceDocumentPaperProps> = ({
             <div className="w-full text-center pb-0.5 text-slate-700 font-bold leading-tight break-words" style={{ fontSize: `${subTextPt}pt` }}>
               ในนาม {settings.name}
             </div>
-            <div className="relative w-full h-12 print:h-11 flex items-center justify-center mb-1">
-              {/* Authentic Company Stamp Overlay: neatly sized and centered */}
+            <div className="relative w-full h-14 print:h-12 flex items-center justify-center mb-1 overflow-visible">
+              {/* Authentic Company Stamp Overlay: enlarged, borderless, neatly centered */}
               {showStamp && settings.showStampOnPrint && (
                 <div
-                  className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-10"
+                  className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-10 overflow-visible"
                   title="ตราประทับ ห้างหุ้นส่วนจำกัด เอ. เอส. เพาเวอร์ เน็ทเวิร์ค"
                 >
                   <img
                     src={settings.stampUrl || '/as_power_stamp.svg'}
                     alt="Company Stamp"
-                    className="w-14 h-14 print:w-12 print:h-12 object-contain opacity-80 mix-blend-multiply filter drop-shadow-xs"
+                    className="w-20 h-20 sm:w-[88px] sm:h-[88px] print:w-[84px] print:h-[84px] max-w-none object-contain opacity-80 mix-blend-multiply"
                     onError={(e) => {
                       const target = e.currentTarget;
                       if (!target.src.endsWith('/as_power_stamp.svg')) {

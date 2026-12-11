@@ -4,8 +4,16 @@ import { CloudflareD1Service } from './cloudflareD1Service.ts';
 
 const STORAGE_KEY_INVOICES = 'as_power_invoices_v1';
 const STORAGE_KEY_SETTINGS = 'as_power_settings_v1';
+const STORAGE_KEY_UPLOADED_LOGO = 'as_power_uploaded_logo_v1';
 const STORAGE_KEY_BACKUPS = 'as_power_backup_logs_v1';
 const STORAGE_KEY_AUTH = 'as_power_auth_user_v1';
+
+const isCustomUploadedImage = (url?: string): boolean => {
+  if (!url) return false;
+  if (url === '/as_power_logo.svg' || url === '/as_power_stamp.svg' || url === '/as_power_signature.svg') return false;
+  if (url.startsWith('data:image/svg+xml;utf8')) return false;
+  return url.startsWith('data:image/') || url.startsWith('http');
+};
 
 export interface AuthUser {
   email: string;
@@ -68,20 +76,50 @@ export class StorageService {
   }
 
   // --- Settings ---
+  static getUploadedLogoDefault(): string | null {
+    try {
+      return localStorage.getItem(STORAGE_KEY_UPLOADED_LOGO);
+    } catch {
+      return null;
+    }
+  }
+
+  static clearUploadedLogoDefault(): void {
+    try {
+      localStorage.removeItem(STORAGE_KEY_UPLOADED_LOGO);
+    } catch {
+      // ignore
+    }
+  }
+
   static getSettings(): CompanySettings {
     try {
+      const uploadedLogo = this.getUploadedLogoDefault();
       const data = localStorage.getItem(STORAGE_KEY_SETTINGS);
       if (!data) {
-        this.saveSettings(DEFAULT_COMPANY_SETTINGS);
-        return DEFAULT_COMPANY_SETTINGS;
+        const initial = uploadedLogo
+          ? { ...DEFAULT_COMPANY_SETTINGS, logoUrl: uploadedLogo }
+          : DEFAULT_COMPANY_SETTINGS;
+        this.saveSettings(initial);
+        return initial;
       }
       const parsed: CompanySettings = { ...DEFAULT_COMPANY_SETTINGS, ...JSON.parse(data) };
 
       // Auto-repair broken data URIs with unescaped hashes or outdated defaults
       let updated = false;
       if (!parsed.logoUrl || parsed.logoUrl.startsWith('data:image/svg+xml;utf8') || parsed.logoUrl.includes('DEFAULT_STAMP_SVG')) {
-        parsed.logoUrl = '/as_power_logo.svg';
+        parsed.logoUrl = uploadedLogo || '/as_power_logo.svg';
         updated = true;
+      } else if (parsed.logoUrl === '/as_power_logo.svg' && uploadedLogo) {
+        // Prefer user's previously uploaded logo as system default
+        parsed.logoUrl = uploadedLogo;
+        updated = true;
+      } else if (isCustomUploadedImage(parsed.logoUrl) && !uploadedLogo) {
+        try {
+          localStorage.setItem(STORAGE_KEY_UPLOADED_LOGO, parsed.logoUrl);
+        } catch {
+          // ignore quota issue
+        }
       }
       if (!parsed.stampUrl || parsed.stampUrl.startsWith('data:image/svg+xml;utf8')) {
         parsed.stampUrl = '/as_power_stamp.svg';
@@ -108,6 +146,13 @@ export class StorageService {
 
   static saveSettings(settings: CompanySettings): void {
     try {
+      if (isCustomUploadedImage(settings.logoUrl)) {
+        try {
+          localStorage.setItem(STORAGE_KEY_UPLOADED_LOGO, settings.logoUrl);
+        } catch {
+          // ignore quota issue
+        }
+      }
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
     } catch (e) {
       console.error('Failed to save settings:', e);

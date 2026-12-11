@@ -161,12 +161,12 @@ export const Dashboard: React.FC<Props> = ({
       <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-1.5 shadow-lg shadow-black/20 shrink-0 flex items-center justify-center border border-white/20">
+          <div className="flex items-center gap-5">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-white/95 rounded-2xl p-1.5 shadow-lg shadow-black/20 shrink-0 flex items-center justify-center">
               <img
                 src={settings?.logoUrl || '/as_power_logo.svg'}
                 alt="A.S. Power Network Logo"
-                className="w-full h-full object-contain filter drop-shadow-xs"
+                className="w-full h-full object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (!target.src.endsWith('/as_power_logo.svg')) {
